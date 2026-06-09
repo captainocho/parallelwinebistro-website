@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 
   <style>
     /* --- Reset & Root ----------------------------------------- */
@@ -38,6 +39,22 @@
       line-height: 1.65;
       overflow-x: hidden;
     }
+
+    /* --- Announcement Banner ---------------------------------- */
+    #announcement-bar {
+      display: none;
+      background: var(--gold);
+      color: #111;
+      text-align: center;
+      padding: 10px 24px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      position: relative;
+      z-index: 1000;
+    }
+    #announcement-bar.show { display: block; }
+    #announcement-bar a { color: #111; text-decoration: underline; }
 
     /* --- Scroll Animations ------------------------------------ */
     .reveal {
@@ -290,11 +307,7 @@
       margin-bottom: 22px;
       text-shadow: 0 2px 40px rgba(0,0,0,0.5);
     }
-    .hero-h1 em {
-      font-style: italic;
-      color: var(--gold);
-      display: block;
-    }
+    .hero-h1 em { font-style: italic; color: var(--gold); display: block; }
     .hero-sub {
       font-size: clamp(1rem, 2vw, 1.18rem);
       color: var(--cream-dim);
@@ -305,16 +318,10 @@
       margin-left: auto;
       margin-right: auto;
     }
-    .hero-btns {
-      display: flex;
-      gap: 16px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
     .hero-scroll-hint {
       position: absolute;
-      bottom: 36px;
-      left: 50%;
+      bottom: 36px; left: 50%;
       transform: translateX(-50%);
       z-index: 10;
       display: flex;
@@ -327,8 +334,7 @@
       text-transform: uppercase;
     }
     .scroll-bar {
-      width: 1px;
-      height: 44px;
+      width: 1px; height: 44px;
       background: linear-gradient(to bottom, var(--gold) 0%, transparent 100%);
       animation: pulse-line 2.2s ease-in-out infinite;
     }
@@ -338,21 +344,11 @@
     }
 
     /* =========================================================
-       WELCOME / ABOUT
+       WELCOME
     ========================================================= */
     #welcome { background: var(--bg-mid); }
-    .welcome-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: center;
-    }
-    .welcome-copy p {
-      color: var(--cream-dim);
-      margin-bottom: 18px;
-      font-size: 1.02rem;
-      line-height: 1.85;
-    }
+    .welcome-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .welcome-copy p { color: var(--cream-dim); margin-bottom: 18px; font-size: 1.02rem; line-height: 1.85; }
     .welcome-copy strong { color: var(--cream); font-weight: 500; }
     .welcome-copy .notice {
       background: var(--bg-card);
@@ -365,12 +361,7 @@
       line-height: 1.7;
     }
     .welcome-copy .notice strong { color: var(--gold); }
-
-    .welcome-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
+    .welcome-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
     .vstat {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -379,37 +370,18 @@
       transition: border-color 0.3s, transform 0.3s;
     }
     .vstat:hover { border-color: var(--border-glow); transform: translateY(-4px); }
-    .vstat-num {
-      font-family: 'Playfair Display', serif;
-      font-size: 2.2rem;
-      color: var(--gold);
-      line-height: 1;
-      margin-bottom: 6px;
-    }
-    .vstat-lbl {
-      font-size: 0.72rem;
-      color: var(--cream-muted);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      line-height: 1.4;
-    }
+    .vstat-num { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--gold); line-height: 1; margin-bottom: 6px; }
+    .vstat-lbl { font-size: 0.72rem; color: var(--cream-muted); letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.4; }
 
     /* =========================================================
        HOURS & SPECIALS
     ========================================================= */
     #hours { background: var(--bg); }
-    #hours .eyebrow,
-    #hours .section-title { text-align: center; }
+    #hours .eyebrow, #hours .section-title { text-align: center; }
     #hours .gold-rule { margin-left: auto; margin-right: auto; margin-bottom: 56px; }
+    .hours-specials-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
 
-    .hours-specials-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 48px;
-      align-items: start;
-    }
-
-    .hours-block h3 {
+    .hours-block h3, .specials-block h3 {
       font-family: 'Playfair Display', serif;
       font-size: 1.3rem;
       color: var(--cream);
@@ -418,69 +390,25 @@
     .hours-table { width: 100%; border-collapse: collapse; }
     .hours-table tr { border-bottom: 1px solid var(--border); }
     .hours-table tr:last-child { border-bottom: none; }
-    .hours-table td {
-      padding: 11px 0;
-      font-size: 0.88rem;
-      color: var(--cream-dim);
-    }
-    .hours-table td:first-child {
-      color: var(--gold);
-      font-weight: 500;
-      width: 54%;
-    }
-    .hours-note {
-      margin-top: 18px;
-      font-size: 0.78rem;
-      color: var(--cream-muted);
-      font-style: italic;
-      line-height: 1.65;
-    }
+    .hours-table td { padding: 11px 0; font-size: 0.88rem; color: var(--cream-dim); }
+    .hours-table td:first-child { color: var(--gold); font-weight: 500; width: 54%; }
+    .hours-table .hours-note-cell { font-size: 0.76rem; color: var(--cream-muted); }
+    .hours-note { margin-top: 18px; font-size: 0.78rem; color: var(--cream-muted); font-style: italic; line-height: 1.65; }
 
-    .specials-block h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.3rem;
-      color: var(--cream);
-      margin-bottom: 22px;
-    }
-    .special-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 16px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--border);
-    }
+    .special-row { display: flex; align-items: flex-start; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); }
     .special-row:last-child { border-bottom: none; }
-    .special-day {
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--gold);
-      min-width: 80px;
-      padding-top: 2px;
-    }
-    .special-desc {
-      font-size: 0.88rem;
-      color: var(--cream-dim);
-      line-height: 1.55;
-    }
+    .special-day { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); min-width: 80px; padding-top: 2px; }
+    .special-desc { font-size: 0.88rem; color: var(--cream-dim); line-height: 1.55; }
     .special-desc strong { color: var(--cream); font-weight: 500; }
 
     /* =========================================================
        MENU
     ========================================================= */
     #menu { background: var(--bg-mid); }
-    #menu .eyebrow,
-    #menu .section-title { text-align: center; }
+    #menu .eyebrow, #menu .section-title { text-align: center; }
     #menu .gold-rule { margin-left: auto; margin-right: auto; margin-bottom: 44px; }
 
-    .menu-tabs {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 52px;
-    }
+    .menu-tabs { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 52px; }
     .tab-btn {
       background: transparent;
       border: 1px solid var(--border);
@@ -497,10 +425,8 @@
     }
     .tab-btn:hover { border-color: var(--gold); color: var(--gold); }
     .tab-btn.active { background: var(--gold); border-color: var(--gold); color: #111; font-weight: 700; }
-
     .menu-panel { display: none; }
     .menu-panel.active { display: block; }
-
     .menu-section { margin-bottom: 52px; }
     .menu-section:last-child { margin-bottom: 0; }
     .menu-section-title {
@@ -511,62 +437,21 @@
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }
-
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 2px;
-    }
-    .menu-item {
-      background: var(--bg-card);
-      padding: 20px 22px;
-      transition: background 0.2s;
-    }
+    .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; }
+    .menu-item { background: var(--bg-card); padding: 20px 22px; transition: background 0.2s; }
     .menu-item:hover { background: var(--bg-light); }
-    .menu-item-name {
-      font-family: 'Playfair Display', serif;
-      font-size: 0.98rem;
-      color: var(--cream);
-      margin-bottom: 5px;
-      font-weight: 500;
-    }
-    .menu-item-desc {
-      font-size: 0.8rem;
-      color: var(--cream-muted);
-      line-height: 1.6;
-    }
-    .menu-note {
-      text-align: center;
-      margin-top: 36px;
-      font-size: 0.82rem;
-      color: var(--cream-muted);
-      font-style: italic;
-      line-height: 1.75;
-    }
+    .menu-item-name { font-family: 'Playfair Display', serif; font-size: 0.98rem; color: var(--cream); margin-bottom: 5px; font-weight: 500; }
+    .menu-item-desc { font-size: 0.8rem; color: var(--cream-muted); line-height: 1.6; }
+    .menu-note { text-align: center; margin-top: 36px; font-size: 0.82rem; color: var(--cream-muted); font-style: italic; line-height: 1.75; }
 
     /* =========================================================
        EVENTS
     ========================================================= */
     #events { background: var(--bg); }
-    .events-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: center;
-    }
-    .events-copy p {
-      color: var(--cream-dim);
-      margin-bottom: 18px;
-      font-size: 1.02rem;
-      line-height: 1.85;
-    }
+    .events-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .events-copy p { color: var(--cream-dim); margin-bottom: 18px; font-size: 1.02rem; line-height: 1.85; }
     .events-copy strong { color: var(--cream); font-weight: 500; }
-    .events-types {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin: 28px 0;
-    }
+    .events-types { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 28px 0; }
     .etype {
       background: var(--bg-mid);
       border: 1px solid var(--border);
@@ -581,17 +466,10 @@
     }
     .etype:hover { border-color: var(--gold); }
     .etype-icon { color: var(--gold); font-size: 1.1rem; }
-
-    .events-img-wrap {
-      position: relative;
-    }
+    .events-img-wrap { position: relative; }
     .events-img {
-      width: 100%;
-      aspect-ratio: 4/5;
-      object-fit: cover;
-      border-radius: 3px;
-      display: block;
-      background: var(--bg-card);
+      width: 100%; aspect-ratio: 4/5; object-fit: cover;
+      border-radius: 3px; display: block; background: var(--bg-card);
     }
     .events-img-overlay {
       position: absolute;
@@ -602,60 +480,24 @@
       border-radius: 3px;
       max-width: 260px;
     }
-    .events-img-overlay p {
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: 1rem;
-      color: var(--cream);
-      line-height: 1.55;
-    }
-    .events-img-overlay span {
-      display: block;
-      font-size: 0.68rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-top: 10px;
-    }
+    .events-img-overlay p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1rem; color: var(--cream); line-height: 1.55; }
+    .events-img-overlay span { display: block; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-top: 10px; }
 
     /* =========================================================
        GIFT CARDS
     ========================================================= */
     #giftcards { background: var(--bg-mid); }
-    .gc-inner {
-      text-align: center;
-      max-width: 680px;
-      margin: 0 auto;
-    }
-    .gc-inner p {
-      color: var(--cream-dim);
-      font-size: 1.05rem;
-      line-height: 1.85;
-      margin-bottom: 36px;
-    }
+    .gc-inner { text-align: center; max-width: 680px; margin: 0 auto; }
+    .gc-inner p { color: var(--cream-dim); font-size: 1.05rem; line-height: 1.85; margin-bottom: 36px; }
 
     /* =========================================================
        CONTACT
     ========================================================= */
     #contact { background: var(--bg); }
-    #contact .eyebrow,
-    #contact .section-title { text-align: center; }
+    #contact .eyebrow, #contact .section-title { text-align: center; }
     #contact .gold-rule { margin-left: auto; margin-right: auto; }
-    .contact-sub {
-      text-align: center;
-      color: var(--cream-muted);
-      font-size: 0.95rem;
-      max-width: 500px;
-      margin: 0 auto 56px;
-      line-height: 1.7;
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-bottom: 52px;
-    }
+    .contact-sub { text-align: center; color: var(--cream-muted); font-size: 0.95rem; max-width: 500px; margin: 0 auto 56px; line-height: 1.7; }
+    .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 52px; }
     .contact-card {
       background: var(--bg-mid);
       border: 1px solid var(--border);
@@ -666,21 +508,10 @@
     }
     .contact-card:hover { border-color: var(--border-glow); transform: translateY(-4px); }
     .contact-card-icon { font-size: 1.8rem; margin-bottom: 14px; }
-    .contact-card h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1rem;
-      color: var(--cream);
-      margin-bottom: 10px;
-    }
-    .contact-card p, .contact-card a {
-      font-size: 0.88rem;
-      color: var(--cream-muted);
-      line-height: 1.65;
-      text-decoration: none;
-    }
+    .contact-card h3 { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--cream); margin-bottom: 10px; }
+    .contact-card p, .contact-card a { font-size: 0.88rem; color: var(--cream-muted); line-height: 1.65; text-decoration: none; }
     .contact-card a { color: var(--gold); }
     .contact-card a:hover { text-decoration: underline; }
-
     .sms-banner {
       background: var(--bg-card);
       border: 1px solid rgba(201,168,76,0.2);
@@ -690,107 +521,52 @@
       max-width: 640px;
       margin: 0 auto;
     }
-    .sms-banner p {
-      font-size: 0.9rem;
-      color: var(--cream-dim);
-      line-height: 1.7;
-    }
+    .sms-banner p { font-size: 0.9rem; color: var(--cream-dim); line-height: 1.7; }
     .sms-banner strong { color: var(--gold); font-family: 'Playfair Display', serif; font-size: 1.05rem; }
 
     /* =========================================================
        FOOTER
     ========================================================= */
-    footer {
-      background: #0d0d0d;
-      border-top: 1px solid rgba(201,168,76,0.12);
-      padding: 64px 40px 36px;
-    }
+    footer { background: #0d0d0d; border-top: 1px solid rgba(201,168,76,0.12); padding: 64px 40px 36px; }
     .footer-inner { max-width: 1180px; margin: 0 auto; }
-    .footer-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 52px;
-      flex-wrap: wrap;
-      gap: 44px;
-    }
-    .footer-brand-name {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.55rem;
-      color: var(--cream);
-      margin-bottom: 6px;
-    }
+    .footer-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 52px; flex-wrap: wrap; gap: 44px; }
+    .footer-brand-name { font-family: 'Playfair Display', serif; font-size: 1.55rem; color: var(--cream); margin-bottom: 6px; }
     .footer-brand-name em { color: var(--gold); font-style: normal; }
-    .footer-tagline {
-      font-size: 0.72rem;
-      color: var(--cream-muted);
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      margin-bottom: 22px;
-    }
+    .footer-tagline { font-size: 0.72rem; color: var(--cream-muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 22px; }
     .social-row { display: flex; gap: 12px; }
     .social-btn {
       width: 36px; height: 36px;
       border: 1px solid var(--border);
       border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       color: var(--cream-muted);
       text-decoration: none;
       transition: border-color 0.2s, color 0.2s, background 0.2s;
     }
     .social-btn:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-dim); }
-
-    .footer-links h4 {
-      font-size: 0.68rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 16px;
-    }
+    .footer-links h4 { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 16px; }
     .footer-links ul { list-style: none; }
     .footer-links li { margin-bottom: 10px; }
-    .footer-links a {
-      font-size: 0.84rem;
-      color: var(--cream-muted);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
+    .footer-links a { font-size: 0.84rem; color: var(--cream-muted); text-decoration: none; transition: color 0.2s; }
     .footer-links a:hover { color: var(--gold); }
-
-    .footer-contact p {
-      font-size: 0.86rem;
-      color: var(--cream-muted);
-      margin-bottom: 7px;
-      line-height: 1.65;
-    }
+    .footer-contact p { font-size: 0.86rem; color: var(--cream-muted); margin-bottom: 7px; line-height: 1.65; }
     .footer-contact a { color: var(--gold); text-decoration: none; }
     .footer-contact a:hover { text-decoration: underline; }
-
     .footer-bottom {
       border-top: 1px solid var(--border);
       padding-top: 22px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
     }
     .footer-bottom p { font-size: 0.75rem; color: rgba(138,133,128,0.55); }
-    .footer-bottom a {
-      font-size: 0.75rem;
-      color: var(--gold);
-      text-decoration: none;
-    }
+    .footer-bottom a { font-size: 0.75rem; color: var(--gold); text-decoration: none; }
     .footer-bottom a:hover { text-decoration: underline; }
 
     /* =========================================================
        RESPONSIVE
     ========================================================= */
     @media (max-width: 1000px) {
-      .welcome-grid  { grid-template-columns: 1fr; gap: 52px; }
-      .events-grid   { grid-template-columns: 1fr; gap: 52px; }
+      .welcome-grid { grid-template-columns: 1fr; gap: 52px; }
+      .events-grid  { grid-template-columns: 1fr; gap: 52px; }
       .hours-specials-grid { grid-template-columns: 1fr; gap: 52px; }
       .events-img-wrap { display: none; }
     }
@@ -808,12 +584,14 @@
     }
     @media (max-width: 500px) {
       .hero-btns { flex-direction: column; align-items: center; }
-      .welcome-stats { grid-template-columns: 1fr 1fr; }
       .events-types { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
+
+  <!-- ANNOUNCEMENT BANNER (populated by JS) -->
+  <div id="announcement-bar"></div>
 
   <!-- MOBILE MENU -->
   <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation">
@@ -824,7 +602,7 @@
     <a href="#events"    onclick="closeMobile()">Events</a>
     <a href="#giftcards" onclick="closeMobile()">Gift Cards</a>
     <a href="#contact"   onclick="closeMobile()">Contact</a>
-    <a href="https://www.toasttab.com/parallel-wine-whiskey-bar" target="_blank" rel="noopener" style="color:var(--gold); font-family:'Inter',sans-serif; font-size:1rem; letter-spacing:.06em;">Reserve a Table</a>
+    <a id="mobile-reserve-link" href="#" target="_blank" rel="noopener" style="color:var(--gold); font-family:'Inter',sans-serif; font-size:1rem; letter-spacing:.06em;">Reserve a Table</a>
   </div>
 
   <!-- NAV -->
@@ -837,7 +615,7 @@
       <li><a href="#events">Events</a></li>
       <li><a href="#giftcards">Gift Cards</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li class="nav-cta"><a href="https://www.toasttab.com/parallel-wine-whiskey-bar" target="_blank" rel="noopener">Reserve Here</a></li>
+      <li class="nav-cta"><a id="nav-reserve-link" href="#" target="_blank" rel="noopener">Reserve Here</a></li>
     </ul>
     <button class="nav-burger" id="burgerBtn" aria-label="Open navigation menu" aria-expanded="false">
       <span></span><span></span><span></span>
@@ -856,7 +634,7 @@
       </h1>
       <p class="hero-sub reveal reveal-d2">80+ wines by the glass &middot; 300+ bourbons &amp; whiskies &middot; Craft cocktails &amp; elevated cuisine in Broadlands, Ashburn</p>
       <div class="hero-btns reveal reveal-d3">
-        <a href="https://www.toasttab.com/parallel-wine-whiskey-bar" target="_blank" rel="noopener" class="btn-gold">Reserve a Table</a>
+        <a id="hero-reserve-btn" href="#" target="_blank" rel="noopener" class="btn-gold">Reserve a Table</a>
         <a href="#menu" class="btn-ghost">View Our Menus</a>
       </div>
     </div>
@@ -882,22 +660,10 @@
           </div>
         </div>
         <div class="welcome-stats">
-          <div class="vstat reveal reveal-d1">
-            <div class="vstat-num">80+</div>
-            <div class="vstat-lbl">Wines by<br>the Glass</div>
-          </div>
-          <div class="vstat reveal reveal-d2">
-            <div class="vstat-num">300+</div>
-            <div class="vstat-lbl">Bourbons &amp;<br>Whiskies</div>
-          </div>
-          <div class="vstat reveal reveal-d3">
-            <div class="vstat-num">100+</div>
-            <div class="vstat-lbl">Craft Beer<br>Selections</div>
-          </div>
-          <div class="vstat reveal reveal-d4">
-            <div class="vstat-num">5&times;</div>
-            <div class="vstat-lbl">Best Wine Bar<br>NOVA Mag</div>
-          </div>
+          <div class="vstat reveal reveal-d1"><div class="vstat-num">80+</div><div class="vstat-lbl">Wines by<br>the Glass</div></div>
+          <div class="vstat reveal reveal-d2"><div class="vstat-num">300+</div><div class="vstat-lbl">Bourbons &amp;<br>Whiskies</div></div>
+          <div class="vstat reveal reveal-d3"><div class="vstat-num">100+</div><div class="vstat-lbl">Craft Beer<br>Selections</div></div>
+          <div class="vstat reveal reveal-d4"><div class="vstat-num">5&times;</div><div class="vstat-lbl">Best Wine Bar<br>NOVA Mag</div></div>
         </div>
       </div>
     </div>
@@ -910,68 +676,21 @@
       <h2 class="section-title reveal reveal-d1">Hours &amp; Weekly Specials</h2>
       <div class="gold-rule center reveal reveal-d2"></div>
       <div class="hours-specials-grid">
-
         <div class="hours-block reveal reveal-d1">
           <h3>Hours of Operation</h3>
-          <table class="hours-table">
-            <tr>
-              <td>Monday &ndash; Friday</td>
-              <td>11am &ndash; Close</td>
-            </tr>
-            <tr>
-              <td>Saturday &amp; Sunday Brunch</td>
-              <td>10am &ndash; 3pm</td>
-            </tr>
-            <tr>
-              <td>Saturday &amp; Sunday Dinner</td>
-              <td>3pm &ndash; Close</td>
-            </tr>
-            <tr>
-              <td>Crazy Hour</td>
-              <td>3 &ndash; 4pm daily &nbsp;<span style="color:var(--cream-muted); font-size:0.76rem;">($4 select items)</span></td>
-            </tr>
-            <tr>
-              <td>Happy Hour</td>
-              <td>4 &ndash; 6pm daily &nbsp;<span style="color:var(--cream-muted); font-size:0.76rem;">($6 select items)</span></td>
-            </tr>
+          <table class="hours-table" id="hours-table">
+            <!-- populated by JS -->
           </table>
           <p class="hours-note">Hours are subject to change for private events. Check our social media or call ahead for the most current information.</p>
-
-          <div style="margin-top: 32px;">
+          <div style="margin-top:32px;">
             <h3>Find Us</h3>
-            <p style="font-size:0.88rem; color:var(--cream-muted); line-height:1.75; margin-top: 10px;">
-              43145 Broadlands Center Plaza<br>
-              Ashburn, VA 20148<br><br>
-              <a href="tel:7038580077" style="color:var(--gold); text-decoration:none;">703.858.0077</a><br>
-              <a href="mailto:jason@parallelwinebistro.com" style="color:var(--gold); text-decoration:none;">jason@parallelwinebistro.com</a>
-            </p>
+            <p id="contact-address-block" style="font-size:0.88rem; color:var(--cream-muted); line-height:1.75; margin-top:10px;"></p>
           </div>
         </div>
-
         <div class="specials-block reveal reveal-d2">
           <h3>Weekly Specials</h3>
-          <div class="special-row">
-            <span class="special-day">Monday</span>
-            <span class="special-desc"><strong>Half Price Wine</strong> &mdash; Select bottles at half price all night.</span>
-          </div>
-          <div class="special-row">
-            <span class="special-day">Tuesday</span>
-            <span class="special-desc"><strong>Taco &amp; Tequila</strong> &mdash; Spicy margarita with house-infused jalape&ntilde;o tequila, plus weekly taco specials.</span>
-          </div>
-          <div class="special-row">
-            <span class="special-day">Wednesday</span>
-            <span class="special-desc"><strong>Whiskey Night</strong> &mdash; Limited flights and featured whiskey selections curated weekly.</span>
-          </div>
-          <div class="special-row">
-            <span class="special-day">Thursday</span>
-            <span class="special-desc"><strong>Wine Flights</strong> &mdash; Featured worldwide wine selections available as curated flights.</span>
-          </div>
-          <div class="special-row">
-            <span class="special-day">Sat &amp; Sun</span>
-            <span class="special-desc"><strong>Boozy Brunch</strong> &mdash; Join us 10am&ndash;3pm for our full brunch menu with bottomless options.</span>
-          </div>
+          <div id="specials-list"><!-- populated by JS --></div>
         </div>
-
       </div>
     </div>
   </section>
@@ -991,290 +710,69 @@
         <button class="tab-btn" onclick="switchTab('drinks', this)">Drinks</button>
       </div>
 
-      <!-- SNACKS -->
       <div class="menu-panel active" id="panel-snacks">
-        <div class="menu-grid">
-          <div class="menu-item">
-            <div class="menu-item-name">Chef&rsquo;s Cheese &amp; Charcuterie Board</div>
-            <div class="menu-item-desc">Manchego, Atoka, Smokey Bleu Cheese, Prosciutto, Spanish Chorizo, Tartufo Salami, apple butter, mustard, cornichons, fruit, pickles, crackers, baguette</div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-name">Bacon Lollipops &amp; House Deviled Eggs</div>
-            <div class="menu-item-desc">A Parallel signature. Perfectly glazed bacon lollipops paired with our classic house deviled eggs.</div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-name">Parmesan Duck Fat Fries</div>
-            <div class="menu-item-desc">Crispy fries cooked in duck fat, finished with parmesan.</div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-name">Burrata Bruschetta &amp; Red Pepper Hummus</div>
-            <div class="menu-item-desc">Fresh burrata with seasonal bruschetta alongside housemade red pepper hummus.</div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-name">Cajun Fried Pickles</div>
-            <div class="menu-item-desc">Cajun-spiced, golden fried pickles with dipping sauce.</div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-name">Chicken &amp; Waffle Minis</div>
-            <div class="menu-item-desc">Bite-sized crispy chicken on mini Belgian waffles with maple drizzle.</div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-name">Maple Bourbon Wings</div>
-            <div class="menu-item-desc">Wings glazed with a maple bourbon sauce &mdash; sweet heat, done right.</div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-name">Naked Chili Wings</div>
-            <div class="menu-item-desc">Crispy dry-rubbed wings with house chili seasoning, served with ranch.</div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-name">Bacon &amp; Smoked Cheddar Dip</div>
-            <div class="menu-item-desc">Warm, smoky, indulgent. Served with house-made chips and crostini.</div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-name">Grilled Romaine Wedge</div>
-            <div class="menu-item-desc">Charred romaine, bleu cheese crumbles, cherry tomato, crispy bacon, parmesan ranch.</div>
-          </div>
-        </div>
+        <div class="menu-grid" id="menu-snacks"></div>
       </div>
 
-      <!-- MAINS -->
       <div class="menu-panel" id="panel-mains">
         <div class="menu-section">
           <div class="menu-section-title">Flatbreads</div>
-          <div class="menu-grid">
-            <div class="menu-item">
-              <div class="menu-item-name">Angry Bird Flatbread</div>
-              <div class="menu-item-desc">Blackened chicken, mozzarella, tomato-onion medley, chipotle parmesan ranch</div>
-            </div>
-            <div class="menu-item">
-              <div class="menu-item-name">Pear &amp; Prosciutto Flatbread</div>
-              <div class="menu-item-desc">Goat cheese, arugula, balsamic reduction</div>
-            </div>
-          </div>
+          <div class="menu-grid" id="menu-flatbreads"></div>
         </div>
         <div class="menu-section">
           <div class="menu-section-title">Sandwiches &amp; Burgers</div>
-          <div class="menu-grid">
-            <div class="menu-item">
-              <div class="menu-item-name">Wagyu Beef Sliders</div>
-              <div class="menu-item-desc">Bleu, bacon jam, pickle, dijonnaise &mdash; served with duck fat fries</div>
-            </div>
-            <div class="menu-item">
-              <div class="menu-item-name">Heat Wave Chicken Sandwich</div>
-              <div class="menu-item-desc">Jalape&ntilde;o-cheddar bun, roasted peppers, pepper-jack, sriracha aioli, arugula</div>
-            </div>
-            <div class="menu-item">
-              <div class="menu-item-name">Parallel &ldquo;Smash&rdquo; Burger</div>
-              <div class="menu-item-desc">Short rib &amp; chuck patties, pepper jack &amp; cheddar, caramelized onions, bacon jam, brioche</div>
-            </div>
-            <div class="menu-item">
-              <div class="menu-item-name">Hog Heaven Burger</div>
-              <div class="menu-item-desc">75/25 beef/andouille blend, pork belly, bacon, havarti, pretzel bun, dijonnaise</div>
-            </div>
-            <div class="menu-item">
-              <div class="menu-item-name">&ldquo;Slap Yo Mama&rdquo; Cheesy Cheese Sandwich</div>
-              <div class="menu-item-desc">Blackened chicken, bacon-jalape&ntilde;o cheese dip, tomato, pickled onions</div>
-            </div>
-            <div class="menu-item">
-              <div class="menu-item-name">Pork Belly Banh Mi</div>
-              <div class="menu-item-desc">Slow-braised pork, baguette, pickled vegetables, cucumber, spicy Asian aioli</div>
-            </div>
-            <div class="menu-item">
-              <div class="menu-item-name">Chef&rsquo;s Reuben</div>
-              <div class="menu-item-desc">Corned beef, marbled rye, havarti, sauerkraut, thousand island</div>
-            </div>
-          </div>
+          <div class="menu-grid" id="menu-sandwiches"></div>
         </div>
         <div class="menu-section">
           <div class="menu-section-title">Tacos &amp; International</div>
-          <div class="menu-grid">
-            <div class="menu-item">
-              <div class="menu-item-name">Chipotle Pork Tacos</div>
-              <div class="menu-item-desc">Slow-braised shoulder, purple cabbage slaw, pickled onions, cilantro cream, Mexican street corn</div>
-            </div>
-            <div class="menu-item">
-              <div class="menu-item-name">Talib&rsquo;s Butter Chicken</div>
-              <div class="menu-item-desc">Pakistani-spiced chicken, garam masala sauce, naan, cardamom basmati rice</div>
-            </div>
-          </div>
+          <div class="menu-grid" id="menu-tacos"></div>
         </div>
         <div class="menu-section">
-          <div class="menu-section-title">Seafood &amp; Proteins</div>
-          <div class="menu-grid">
-            <div class="menu-item">
-              <div class="menu-item-name">Andouille Shrimp &amp; Grits</div>
-              <div class="menu-item-desc">Stone-ground cheddar grits, Virginia andouille, seasonal vegetables</div>
-            </div>
-            <div class="menu-item">
-              <div class="menu-item-name">Almond Crusted Salmon</div>
-              <div class="menu-item-desc">Blistered baby tomato risotto, seasonal vegetables, smoked tomato vinaigrette</div>
-            </div>
-            <div class="menu-item">
-              <div class="menu-item-name">Dry Aged Bone-In Whiskey Chop</div>
-              <div class="menu-item-desc">Cheddar grits, seasonal vegetables, bourbon pan glaze</div>
-            </div>
-            <div class="menu-item">
-              <div class="menu-item-name">Rosemary &amp; Brown Sugar Ribeye</div>
-              <div class="menu-item-desc">14 oz pan-seared ribeye, parmesan potato gratin, seasonal vegetables</div>
-            </div>
-          </div>
-        </div>
-        <div class="menu-section">
-          <div class="menu-section-title">Salads</div>
-          <div class="menu-grid">
-            <div class="menu-item">
-              <div class="menu-item-name">Wagyu Steak Salad</div>
-              <div class="menu-item-desc">Grilled romaine, bacon, cherry tomato, bleu cheese, roasted mushrooms, parmesan ranch</div>
-            </div>
-          </div>
+          <div class="menu-section-title">Seafood, Proteins &amp; Salads</div>
+          <div class="menu-grid" id="menu-proteins"></div>
         </div>
         <p class="menu-note">Gluten-free preparation available upon request. Consuming raw or undercooked proteins may increase your risk of foodborne illness.</p>
       </div>
 
-      <!-- BRUNCH -->
       <div class="menu-panel" id="panel-brunch">
         <div class="menu-section">
           <div class="menu-section-title">Bloody Marys</div>
-          <div class="menu-grid">
-            <div class="menu-item">
-              <div class="menu-item-name">Parallel House Bloody Mary</div>
-              <div class="menu-item-desc">House mix, vodka, fresh vegetables, olives, citrus</div>
-            </div>
-            <div class="menu-item">
-              <div class="menu-item-name">Bourbon Bacon Bloody Mary</div>
-              <div class="menu-item-desc">House mix, bourbon, bacon lollipop, vegetables, bleu-stuffed olives</div>
-            </div>
-            <div class="menu-item">
-              <div class="menu-item-name">Parallel Ultimate Bloody Mary</div>
-              <div class="menu-item-desc">House mix, vodka, wagyu slider, grilled shrimp, bleu olives, citrus &mdash; a meal in a glass</div>
-            </div>
-          </div>
+          <div class="menu-grid" id="menu-bloody-marys"></div>
         </div>
         <div class="menu-section">
           <div class="menu-section-title">Brunch Entrees</div>
-          <div class="menu-grid">
-            <div class="menu-item">
-              <div class="menu-item-name">Brunch Shrimp &amp; Grits</div>
-              <div class="menu-item-desc">Stone-ground cheesy grits, VA andouille, blackened shrimp, egg</div>
-            </div>
-            <div class="menu-item">
-              <div class="menu-item-name">Wagyu Steak &amp; Eggs</div>
-              <div class="menu-item-desc">Rosemary garlic breakfast potatoes, two eggs to order, chimichurri</div>
-            </div>
-            <div class="menu-item">
-              <div class="menu-item-name">Avocado Toast with Paprika Fried Egg</div>
-              <div class="menu-item-desc">Buttered focaccia, smashed avocado, smoked tomato vinaigrette, arugula, goat cheese, chili oil, breakfast potatoes</div>
-            </div>
-            <div class="menu-item">
-              <div class="menu-item-name">&ldquo;Bougie&rdquo; BLT Sandwich</div>
-              <div class="menu-item-desc">Tomato jam, house-rubbed bacon, fried egg, sunflower microgreens, focaccia, sriracha aioli</div>
-            </div>
-            <div class="menu-item">
-              <div class="menu-item-name">Broadlands Breakfast Sandwich</div>
-              <div class="menu-item-desc">Crusted French toast, pepper-jack, fried egg, maple syrup, bacon</div>
-            </div>
-            <div class="menu-item">
-              <div class="menu-item-name">Hangover &ldquo;Smash&rdquo; Burger</div>
-              <div class="menu-item-desc">Double patties, sauteed onions, bacon jam, cheeses, fried egg, brown butter hollandaise</div>
-            </div>
-            <div class="menu-item">
-              <div class="menu-item-name">Pork Belly Benedict</div>
-              <div class="menu-item-desc">4-hour beer-braised pork belly, focaccia, poached eggs, brown butter hollandaise, arugula</div>
-            </div>
-            <div class="menu-item">
-              <div class="menu-item-name">Smoked Salmon Benedict</div>
-              <div class="menu-item-desc">Lemon-herb cream cheese, focaccia, poached eggs, brown butter hollandaise</div>
-            </div>
-            <div class="menu-item">
-              <div class="menu-item-name">Chicken &amp; Waffle Benedict</div>
-              <div class="menu-item-desc">Sriracha buttermilk fried chicken, Belgian waffle, poached eggs, sausage gravy</div>
-            </div>
-            <div class="menu-item">
-              <div class="menu-item-name">Crispy French Toast</div>
-              <div class="menu-item-desc">Cinnamon sugar cone crust, apple bourbon compote, maple syrup, breakfast potatoes</div>
-            </div>
-            <div class="menu-item">
-              <div class="menu-item-name">Roaming Goat Omelet</div>
-              <div class="menu-item-desc">Mushrooms, spinach, goat cheese, cilantro cream, breakfast potatoes</div>
-            </div>
-            <div class="menu-item">
-              <div class="menu-item-name">Beer Belly Omelet</div>
-              <div class="menu-item-desc">Beer-braised pork belly, pickled vegetables, pepper jack &amp; cheddar, spicy Asian aioli</div>
-            </div>
-            <div class="menu-item">
-              <div class="menu-item-name">Chef&rsquo;s Corned Hash</div>
-              <div class="menu-item-desc">5-hour corned beef, poached eggs, roasted vegetables, breakfast potatoes, brown butter hollandaise</div>
-            </div>
-          </div>
+          <div class="menu-grid" id="menu-brunch"></div>
         </div>
         <p class="menu-note">Brunch served Saturday &amp; Sunday, 10am&ndash;3pm. Gluten-free preparation available upon request.</p>
       </div>
 
-      <!-- DESSERTS -->
       <div class="menu-panel" id="panel-desserts">
-        <div class="menu-grid">
-          <div class="menu-item">
-            <div class="menu-item-name">Warm Peach Bourbon Bread Pudding</div>
-            <div class="menu-item-desc">Classic Southern comfort elevated with bourbon &mdash; served with vanilla ice cream</div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-name">Campfire S&rsquo;mores</div>
-            <div class="menu-item-desc">Graham-crusted fudge brownie, toasted citrus marshmallow, vanilla ice cream</div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-name">Two Layer Chocolate Torte</div>
-            <div class="menu-item-desc">Dark &amp; white Belgian chocolate, Luxardo cherry reduction</div>
-          </div>
-          <div class="menu-item">
-            <div class="menu-item-name">Bananas Foster</div>
-            <div class="menu-item-desc">Pot de creme, banana custard cheesecake, rum-soaked wafers, bourbon caramel</div>
-          </div>
-        </div>
+        <div class="menu-grid" id="menu-desserts"></div>
       </div>
 
-      <!-- DRINKS -->
       <div class="menu-panel" id="panel-drinks">
         <div class="menu-section">
           <div class="menu-section-title">The Cellar</div>
           <div class="menu-grid">
-            <div class="menu-item">
-              <div class="menu-item-name">80+ Wines by the Glass</div>
-              <div class="menu-item-desc">An ever-rotating selection spanning the world&rsquo;s great wine regions &mdash; reds, whites, roses, bubbles, and dessert wines. Ask your server for today&rsquo;s featured pours.</div>
-            </div>
-            <div class="menu-item">
-              <div class="menu-item-name">Wine Flights</div>
-              <div class="menu-item-desc">Featured Thursday night &mdash; curated flights of worldwide selections guided by our knowledgeable staff.</div>
-            </div>
+            <div class="menu-item"><div class="menu-item-name">80+ Wines by the Glass</div><div class="menu-item-desc">An ever-rotating selection spanning the world&rsquo;s great wine regions &mdash; reds, whites, ros&eacute;s, bubbles, and dessert wines. Ask your server for today&rsquo;s featured pours.</div></div>
+            <div class="menu-item"><div class="menu-item-name">Wine Flights</div><div class="menu-item-desc">Featured Thursday night &mdash; curated flights of worldwide selections guided by our knowledgeable staff.</div></div>
           </div>
         </div>
         <div class="menu-section">
           <div class="menu-section-title">The Whiskey Library</div>
           <div class="menu-grid">
-            <div class="menu-item">
-              <div class="menu-item-name">300+ Bourbons &amp; Whiskies</div>
-              <div class="menu-item-desc">One of Northern Virginia&rsquo;s most extensive whiskey programs. American bourbon, Scotch, Irish, Japanese, and beyond. Ask about our allocated and rare pours.</div>
-            </div>
-            <div class="menu-item">
-              <div class="menu-item-name">Wednesday Whiskey Flights</div>
-              <div class="menu-item-desc">Limited weekly flights featuring hand-picked selections &mdash; a perfect way to explore something new.</div>
-            </div>
+            <div class="menu-item"><div class="menu-item-name">300+ Bourbons &amp; Whiskies</div><div class="menu-item-desc">One of Northern Virginia&rsquo;s most extensive whiskey programs. American bourbon, Scotch, Irish, Japanese, and beyond. Ask about our allocated and rare pours.</div></div>
+            <div class="menu-item"><div class="menu-item-name">Wednesday Whiskey Flights</div><div class="menu-item-desc">Limited weekly flights featuring hand-picked selections &mdash; a perfect way to explore something new.</div></div>
           </div>
         </div>
         <div class="menu-section">
           <div class="menu-section-title">Beer &amp; Cocktails</div>
           <div class="menu-grid">
-            <div class="menu-item">
-              <div class="menu-item-name">100+ Craft Beers</div>
-              <div class="menu-item-desc">Local Virginia brews, regional favorites, and international selections on draft and in bottles/cans.</div>
-            </div>
-            <div class="menu-item">
-              <div class="menu-item-name">Craft Cocktails</div>
-              <div class="menu-item-desc">Seasonally-inspired cocktails built with premium spirits. Ask about our house-infused jalape&ntilde;o tequila &mdash; featured in our Tuesday Taco &amp; Tequila special.</div>
-            </div>
+            <div class="menu-item"><div class="menu-item-name">100+ Craft Beers</div><div class="menu-item-desc">Local Virginia brews, regional favorites, and international selections on draft and in bottles/cans.</div></div>
+            <div class="menu-item"><div class="menu-item-name">Craft Cocktails</div><div class="menu-item-desc">Seasonally-inspired cocktails built with premium spirits. Ask about our house-infused jalape&ntilde;o tequila &mdash; featured in our Tuesday Taco &amp; Tequila special.</div></div>
           </div>
         </div>
       </div>
-
     </div>
   </section>
 
@@ -1298,17 +796,13 @@
           </div>
           <div class="reveal reveal-d4">
             <a href="https://mypartybar.com" target="_blank" rel="noopener" class="btn-gold" style="margin-right:14px;">Visit MyPartyBar.com</a>
-            <a href="mailto:jason@parallelwinebistro.com" class="btn-ghost">Email Us</a>
+            <a id="events-email-btn" href="#" class="btn-ghost">Email Us</a>
           </div>
         </div>
         <div class="events-img-wrap reveal reveal-d2">
-          <img
-            class="events-img"
-            src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=800&q=80&auto=format&fit=crop"
-            alt="Elegant private event setup with ambient lighting"
-          >
+          <img class="events-img" src="https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=800&q=80&auto=format&fit=crop" alt="Elegant private event setup">
           <div class="events-img-overlay">
-            <p>&ldquo;Five consecutive years as Northern Virginia&rsquo;s Best Wine Bar &mdash; and every private event we host reflects that same standard.&rdquo;</p>
+            <p>&ldquo;Five consecutive years as Northern Virginia&rsquo;s Best Wine Bar &mdash; and every private event reflects that same standard.&rdquo;</p>
             <span>Custom pricing available</span>
           </div>
         </div>
@@ -1325,7 +819,7 @@
         <div class="gold-rule center reveal reveal-d2"></div>
         <p class="reveal reveal-d3">A Parallel gift card is the perfect gift for the wine lover, the whiskey enthusiast, or anyone who just deserves a great night out. Redeemable for food, drinks, and dining experiences at Parallel Wine &amp; Whiskey Bar.</p>
         <div class="reveal reveal-d4">
-          <a href="https://www.toasttab.com/parallel-wine-whiskey-bar" target="_blank" rel="noopener" class="btn-gold">Purchase a Gift Card</a>
+          <a id="gc-btn" href="#" target="_blank" rel="noopener" class="btn-gold">Purchase a Gift Card</a>
         </div>
       </div>
     </div>
@@ -1338,28 +832,25 @@
       <h2 class="section-title reveal reveal-d1">Come See Us</h2>
       <div class="gold-rule center reveal reveal-d2"></div>
       <p class="contact-sub reveal reveal-d3">Reservations, inquiries, employment, or just a question &mdash; we&rsquo;re here for it.</p>
-
       <div class="contact-grid">
         <div class="contact-card reveal reveal-d1">
           <div class="contact-card-icon">&#128205;</div>
           <h3>Address</h3>
-          <p>43145 Broadlands Center Plaza<br>Ashburn, VA 20148</p>
+          <p id="contact-address-card"></p>
         </div>
         <div class="contact-card reveal reveal-d2">
           <div class="contact-card-icon">&#128222;</div>
           <h3>Phone &amp; Email</h3>
-          <p><a href="tel:7038580077">703.858.0077</a><br><a href="mailto:jason@parallelwinebistro.com">jason@parallelwinebistro.com</a></p>
+          <p id="contact-phone-card"></p>
         </div>
         <div class="contact-card reveal reveal-d3">
           <div class="contact-card-icon">&#127860;</div>
           <h3>Reservations</h3>
-          <p><a href="https://www.toasttab.com/parallel-wine-whiskey-bar" target="_blank" rel="noopener">Reserve via Toast Tab</a><br><span style="font-size:0.82rem;">Walk-ins always welcome</span></p>
+          <p><a id="contact-reserve-link" href="#" target="_blank" rel="noopener">Reserve via Toast Tab</a><br><span style="font-size:0.82rem;">Walk-ins always welcome</span></p>
         </div>
       </div>
-
       <div class="sms-banner reveal reveal-d2">
-        <p>Want exclusive deals, event announcements, and early access to specials?<br>
-        Text <strong>PARALLEL</strong> to <a href="sms:8449252493" style="color:var(--gold); text-decoration:none;">844.925.2493</a> to join our VIP text list.</p>
+        <p id="sms-banner-text"></p>
       </div>
     </div>
   </section>
@@ -1391,23 +882,133 @@
             <li><a href="#contact">Contact</a></li>
           </ul>
         </div>
-        <div class="footer-contact">
-          <p>43145 Broadlands Center Plaza<br>Ashburn, VA 20148</p>
-          <p><a href="tel:7038580077">703.858.0077</a></p>
-          <p><a href="mailto:jason@parallelwinebistro.com">jason@parallelwinebistro.com</a></p>
-          <p style="margin-top:14px;"><a href="https://mypartybar.com" target="_blank" rel="noopener">Also visit Parallel Party Bar &rarr;</a></p>
+        <div class="footer-contact" id="footer-contact-block">
+          <!-- populated by JS -->
         </div>
       </div>
       <div class="footer-bottom">
         <p>&copy; 2016&ndash;2026 Parallel Wine, LLC. All Rights Reserved. Photo credit: Tine Favr&eacute;aux / Tine&rsquo;s Captured Moments.</p>
-        <a href="mailto:jason@parallelwinebistro.com">We&rsquo;re Hiring &rarr;</a>
+        <a id="footer-hiring-link" href="#">We&rsquo;re Hiring &rarr;</a>
       </div>
     </div>
   </footer>
 
   <script>
-    /* --- Scroll reveal ---------------------------------------- */
-    (function () {
+    /* =========================================================
+       LOAD CONTENT FROM content.json
+    ========================================================= */
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderMenuItems(containerId, items) {
+      var el = document.getElementById(containerId);
+      if (!el || !items) return;
+      el.innerHTML = items.map(function(item) {
+        return '<div class="menu-item">' +
+          '<div class="menu-item-name">' + esc(item.name) + '</div>' +
+          '<div class="menu-item-desc">' + esc(item.description) + '</div>' +
+          '</div>';
+      }).join('');
+    }
+
+    fetch('/content.json')
+      .then(function(r) { return r.json(); })
+      .then(function(d) {
+
+        // Announcement banner
+        if (d.announcement && d.announcement.enabled && d.announcement.text) {
+          var bar = document.getElementById('announcement-bar');
+          bar.textContent = d.announcement.text;
+          bar.classList.add('show');
+        }
+
+        // Reservation URLs
+        var reserveUrl = (d.contact && d.contact.reservation_url) || '#';
+        ['hero-reserve-btn', 'nav-reserve-link', 'mobile-reserve-link', 'contact-reserve-link', 'gc-btn'].forEach(function(id) {
+          var el = document.getElementById(id);
+          if (el) el.href = reserveUrl;
+        });
+
+        // Email links
+        var email = (d.contact && d.contact.email) || '';
+        var evEmailBtn = document.getElementById('events-email-btn');
+        if (evEmailBtn && email) evEmailBtn.href = 'mailto:' + email;
+        var hiringLink = document.getElementById('footer-hiring-link');
+        if (hiringLink && email) hiringLink.href = 'mailto:' + email;
+
+        // Hours table
+        if (d.hours) {
+          var hoursHtml = d.hours.map(function(row) {
+            var noteCell = row.note ? ' <span class="hours-note-cell">(' + esc(row.note) + ')</span>' : '';
+            return '<tr><td>' + esc(row.label) + '</td><td>' + esc(row.time) + noteCell + '</td></tr>';
+          }).join('');
+          document.getElementById('hours-table').innerHTML = hoursHtml;
+        }
+
+        // Contact address block (in hours section)
+        if (d.contact) {
+          var c = d.contact;
+          document.getElementById('contact-address-block').innerHTML =
+            esc(c.address_line1) + '<br>' + esc(c.address_line2) + '<br><br>' +
+            '<a href="tel:' + esc(c.phone.replace(/\./g,'')) + '" style="color:var(--gold);text-decoration:none;">' + esc(c.phone) + '</a><br>' +
+            '<a href="mailto:' + esc(c.email) + '" style="color:var(--gold);text-decoration:none;">' + esc(c.email) + '</a>';
+
+          // Contact cards
+          document.getElementById('contact-address-card').innerHTML =
+            esc(c.address_line1) + '<br>' + esc(c.address_line2);
+          document.getElementById('contact-phone-card').innerHTML =
+            '<a href="tel:' + esc(c.phone.replace(/\./g,'')) + '">' + esc(c.phone) + '</a><br>' +
+            '<a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a>';
+
+          // SMS banner
+          document.getElementById('sms-banner-text').innerHTML =
+            'Want exclusive deals, event announcements, and early access to specials?<br>' +
+            'Text <strong>' + esc(c.sms_keyword) + '</strong> to ' +
+            '<a href="sms:' + esc(c.sms_number.replace(/\./g,'')) + '" style="color:var(--gold);text-decoration:none;">' + esc(c.sms_number) + '</a> to join our VIP text list.';
+
+          // Footer contact
+          document.getElementById('footer-contact-block').innerHTML =
+            '<p>' + esc(c.address_line1) + '<br>' + esc(c.address_line2) + '</p>' +
+            '<p><a href="tel:' + esc(c.phone.replace(/\./g,'')) + '">' + esc(c.phone) + '</a></p>' +
+            '<p><a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a></p>' +
+            '<p style="margin-top:14px;"><a href="https://mypartybar.com" target="_blank" rel="noopener">Also visit Parallel Party Bar &rarr;</a></p>';
+        }
+
+        // Weekly specials
+        if (d.specials) {
+          document.getElementById('specials-list').innerHTML = d.specials.map(function(s) {
+            return '<div class="special-row">' +
+              '<span class="special-day">' + esc(s.day) + '</span>' +
+              '<span class="special-desc"><strong>' + esc(s.title) + '</strong> &mdash; ' + esc(s.description) + '</span>' +
+              '</div>';
+          }).join('');
+        }
+
+        // Menu sections
+        if (d.menu) {
+          renderMenuItems('menu-snacks',      d.menu.snacks);
+          renderMenuItems('menu-flatbreads',  d.menu.flatbreads);
+          renderMenuItems('menu-sandwiches',  d.menu.sandwiches);
+          renderMenuItems('menu-tacos',       d.menu.tacos);
+          renderMenuItems('menu-proteins',    d.menu.proteins);
+          renderMenuItems('menu-desserts',    d.menu.desserts);
+          renderMenuItems('menu-bloody-marys', d.menu.bloody_marys);
+          renderMenuItems('menu-brunch',      d.menu.brunch);
+        }
+      })
+      .catch(function(err) {
+        console.warn('Could not load content.json:', err);
+      });
+
+    /* =========================================================
+       SCROLL REVEAL
+    ========================================================= */
+    (function() {
       document.querySelectorAll('#hero .reveal').forEach(function(el) {
         el.classList.add('visible');
       });
@@ -1421,17 +1022,20 @@
       });
     })();
 
-    /* --- Navbar ----------------------------------------------- */
+    /* =========================================================
+       NAVBAR
+    ========================================================= */
     var navEl = document.getElementById('nav');
     window.addEventListener('scroll', function() {
       navEl.classList.toggle('scrolled', window.scrollY > 60);
     }, { passive: true });
 
-    /* --- Mobile menu ------------------------------------------ */
+    /* =========================================================
+       MOBILE MENU
+    ========================================================= */
     var mobileMenu  = document.getElementById('mobileMenu');
     var burgerBtn   = document.getElementById('burgerBtn');
     var mobileClose = document.getElementById('mobileClose');
-
     burgerBtn.addEventListener('click', function() {
       mobileMenu.classList.add('open');
       burgerBtn.setAttribute('aria-expanded', 'true');
@@ -1443,23 +1047,30 @@
       document.body.style.overflow = '';
     }
     mobileClose.addEventListener('click', closeMobile);
-    mobileMenu.addEventListener('click', function(e) {
-      if (e.target === mobileMenu) closeMobile();
-    });
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') closeMobile();
-    });
+    mobileMenu.addEventListener('click', function(e) { if (e.target === mobileMenu) closeMobile(); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeMobile(); });
 
-    /* --- Menu tabs -------------------------------------------- */
+    /* =========================================================
+       MENU TABS
+    ========================================================= */
     function switchTab(id, btn) {
-      document.querySelectorAll('.menu-panel').forEach(function(p) {
-        p.classList.remove('active');
-      });
-      document.querySelectorAll('.tab-btn').forEach(function(b) {
-        b.classList.remove('active');
-      });
+      document.querySelectorAll('.menu-panel').forEach(function(p) { p.classList.remove('active'); });
+      document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
       document.getElementById('panel-' + id).classList.add('active');
       btn.classList.add('active');
+    }
+
+    /* =========================================================
+       NETLIFY IDENTITY REDIRECT
+    ========================================================= */
+    if (window.netlifyIdentity) {
+      window.netlifyIdentity.on('init', function(user) {
+        if (!user) {
+          window.netlifyIdentity.on('login', function() {
+            document.location.href = '/admin/';
+          });
+        }
+      });
     }
   </script>
 </body>

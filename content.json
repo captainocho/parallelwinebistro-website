@@ -1,0 +1,93 @@
+{
+  "announcement": {
+    "enabled": true,
+    "text": "Father's Day Brunch Buffet now booking — reserve your table today!"
+  },
+  "contact": {
+    "phone": "703.858.0077",
+    "email": "jason@parallelwinebistro.com",
+    "address_line1": "43145 Broadlands Center Plaza",
+    "address_line2": "Ashburn, VA 20148",
+    "reservation_url": "https://www.toasttab.com/parallel-wine-whiskey-bar",
+    "sms_keyword": "PARALLEL",
+    "sms_number": "844.925.2493"
+  },
+  "hours": [
+    { "label": "Monday – Friday", "time": "11am – Close" },
+    { "label": "Saturday & Sunday Brunch", "time": "10am – 3pm" },
+    { "label": "Saturday & Sunday Dinner", "time": "3pm – Close" },
+    { "label": "Crazy Hour", "time": "3 – 4pm daily", "note": "$4 select items" },
+    { "label": "Happy Hour", "time": "4 – 6pm daily", "note": "$6 select items" }
+  ],
+  "specials": [
+    { "day": "Monday", "title": "Half Price Wine", "description": "Select bottles at half price all night." },
+    { "day": "Tuesday", "title": "Taco & Tequila", "description": "Spicy margarita with house-infused jalapeño tequila, plus weekly taco specials." },
+    { "day": "Wednesday", "title": "Whiskey Night", "description": "Limited flights and featured whiskey selections curated weekly." },
+    { "day": "Thursday", "title": "Wine Flights", "description": "Featured worldwide wine selections available as curated flights." },
+    { "day": "Sat & Sun", "title": "Boozy Brunch", "description": "Join us 10am–3pm for our full brunch menu with bottomless options." }
+  ],
+  "menu": {
+    "snacks": [
+      { "name": "Chef's Cheese & Charcuterie Board", "description": "Manchego, Atoka, Smokey Bleu Cheese, Prosciutto, Spanish Chorizo, Tartufo Salami, apple butter, mustard, cornichons, fruit, pickles, crackers, baguette" },
+      { "name": "Bacon Lollipops & House Deviled Eggs", "description": "A Parallel signature. Perfectly glazed bacon lollipops paired with our classic house deviled eggs." },
+      { "name": "Parmesan Duck Fat Fries", "description": "Crispy fries cooked in duck fat, finished with parmesan." },
+      { "name": "Burrata Bruschetta & Red Pepper Hummus", "description": "Fresh burrata with seasonal bruschetta alongside housemade red pepper hummus." },
+      { "name": "Cajun Fried Pickles", "description": "Cajun-spiced, golden fried pickles with dipping sauce." },
+      { "name": "Chicken & Waffle Minis", "description": "Bite-sized crispy chicken on mini Belgian waffles with maple drizzle." },
+      { "name": "Maple Bourbon Wings", "description": "Wings glazed with a maple bourbon sauce — sweet heat, done right." },
+      { "name": "Naked Chili Wings", "description": "Crispy dry-rubbed wings with house chili seasoning, served with ranch." },
+      { "name": "Bacon & Smoked Cheddar Dip", "description": "Warm, smoky, indulgent. Served with house-made chips and crostini." },
+      { "name": "Grilled Romaine Wedge", "description": "Charred romaine, bleu cheese crumbles, cherry tomato, crispy bacon, parmesan ranch." }
+    ],
+    "flatbreads": [
+      { "name": "Angry Bird Flatbread", "description": "Blackened chicken, mozzarella, tomato-onion medley, chipotle parmesan ranch" },
+      { "name": "Pear & Prosciutto Flatbread", "description": "Goat cheese, arugula, balsamic reduction" }
+    ],
+    "sandwiches": [
+      { "name": "Wagyu Beef Sliders", "description": "Bleu, bacon jam, pickle, dijonnaise — served with duck fat fries" },
+      { "name": "Heat Wave Chicken Sandwich", "description": "Jalapeño-cheddar bun, roasted peppers, pepper-jack, sriracha aioli, arugula" },
+      { "name": "Parallel \"Smash\" Burger", "description": "Short rib & chuck patties, pepper jack & cheddar, caramelized onions, bacon jam, brioche" },
+      { "name": "Hog Heaven Burger", "description": "75/25 beef/andouille blend, pork belly, bacon, havarti, pretzel bun, dijonnaise" },
+      { "name": "\"Slap Yo Mama\" Cheesy Cheese Sandwich", "description": "Blackened chicken, bacon-jalapeño cheese dip, tomato, pickled onions" },
+      { "name": "Pork Belly Banh Mi", "description": "Slow-braised pork, baguette, pickled vegetables, cucumber, spicy Asian aioli" },
+      { "name": "Chef's Reuben", "description": "Corned beef, marbled rye, havarti, sauerkraut, thousand island" }
+    ],
+    "tacos": [
+      { "name": "Chipotle Pork Tacos", "description": "Slow-braised shoulder, purple cabbage slaw, pickled onions, cilantro cream, Mexican street corn" },
+      { "name": "Talib's Butter Chicken", "description": "Pakistani-spiced chicken, garam masala sauce, naan, cardamom basmati rice" }
+    ],
+    "proteins": [
+      { "name": "Andouille Shrimp & Grits", "description": "Stone-ground cheddar grits, Virginia andouille, seasonal vegetables" },
+      { "name": "Almond Crusted Salmon", "description": "Blistered baby tomato risotto, seasonal vegetables, smoked tomato vinaigrette" },
+      { "name": "Dry Aged Bone-In Whiskey Chop", "description": "Cheddar grits, seasonal vegetables, bourbon pan glaze" },
+      { "name": "Rosemary & Brown Sugar Ribeye", "description": "14 oz pan-seared ribeye, parmesan potato gratin, seasonal vegetables" },
+      { "name": "Wagyu Steak Salad", "description": "Grilled romaine, bacon, cherry tomato, bleu cheese, roasted mushrooms, parmesan ranch" }
+    ],
+    "desserts": [
+      { "name": "Warm Peach Bourbon Bread Pudding", "description": "Classic Southern comfort elevated with bourbon — served with vanilla ice cream" },
+      { "name": "Campfire S'mores", "description": "Graham-crusted fudge brownie, toasted citrus marshmallow, vanilla ice cream" },
+      { "name": "Two Layer Chocolate Torte", "description": "Dark & white Belgian chocolate, Luxardo cherry reduction" },
+      { "name": "Bananas Foster", "description": "Pot de creme, banana custard cheesecake, rum-soaked wafers, bourbon caramel" }
+    ],
+    "bloody_marys": [
+      { "name": "Parallel House Bloody Mary", "description": "House mix, vodka, fresh vegetables, olives, citrus" },
+      { "name": "Bourbon Bacon Bloody Mary", "description": "House mix, bourbon, bacon lollipop, vegetables, bleu-stuffed olives" },
+      { "name": "Parallel Ultimate Bloody Mary", "description": "House mix, vodka, wagyu slider, grilled shrimp, bleu olives, citrus — a meal in a glass" }
+    ],
+    "brunch": [
+      { "name": "Brunch Shrimp & Grits", "description": "Stone-ground cheesy grits, VA andouille, blackened shrimp, egg" },
+      { "name": "Wagyu Steak & Eggs", "description": "Rosemary garlic breakfast potatoes, two eggs to order, chimichurri" },
+      { "name": "Avocado Toast with Paprika Fried Egg", "description": "Buttered focaccia, smashed avocado, smoked tomato vinaigrette, arugula, goat cheese, chili oil, breakfast potatoes" },
+      { "name": "\"Bougie\" BLT Sandwich", "description": "Tomato jam, house-rubbed bacon, fried egg, sunflower microgreens, focaccia, sriracha aioli" },
+      { "name": "Broadlands Breakfast Sandwich", "description": "Crusted French toast, pepper-jack, fried egg, maple syrup, bacon" },
+      { "name": "Hangover \"Smash\" Burger", "description": "Double patties, sauteed onions, bacon jam, cheeses, fried egg, brown butter hollandaise" },
+      { "name": "Pork Belly Benedict", "description": "4-hour beer-braised pork belly, focaccia, poached eggs, brown butter hollandaise, arugula" },
+      { "name": "Smoked Salmon Benedict", "description": "Lemon-herb cream cheese, focaccia, poached eggs, brown butter hollandaise" },
+      { "name": "Chicken & Waffle Benedict", "description": "Sriracha buttermilk fried chicken, Belgian waffle, poached eggs, sausage gravy" },
+      { "name": "Crispy French Toast", "description": "Cinnamon sugar cone crust, apple bourbon compote, maple syrup, breakfast potatoes" },
+      { "name": "Roaming Goat Omelet", "description": "Mushrooms, spinach, goat cheese, cilantro cream, breakfast potatoes" },
+      { "name": "Beer Belly Omelet", "description": "Beer-braised pork belly, pickled vegetables, pepper jack & cheddar, spicy Asian aioli" },
+      { "name": "Chef's Corned Hash", "description": "5-hour corned beef, poached eggs, roasted vegetables, breakfast potatoes, brown butter hollandaise" }
+    ]
+  }
+}

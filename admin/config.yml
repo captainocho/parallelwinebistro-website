@@ -1,0 +1,120 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  # ── SITE SETTINGS ─────────────────────────────────────────────
+  - name: "settings"
+    label: "Site Settings"
+    files:
+      - name: "content"
+        label: "All Site Content"
+        file: "content.json"
+        format: json
+        fields:
+
+          # Announcement Banner
+          - label: "Announcement Banner"
+            name: "announcement"
+            widget: "object"
+            fields:
+              - { label: "Show Banner?", name: "enabled", widget: "boolean", default: false }
+              - { label: "Banner Text", name: "text", widget: "string", hint: "Displayed at the top of the page. E.g. 'Father's Day Brunch now booking!'" }
+
+          # Contact Info
+          - label: "Contact Information"
+            name: "contact"
+            widget: "object"
+            fields:
+              - { label: "Phone Number", name: "phone", widget: "string" }
+              - { label: "Email Address", name: "email", widget: "string" }
+              - { label: "Address Line 1", name: "address_line1", widget: "string" }
+              - { label: "Address Line 2 (City, State, ZIP)", name: "address_line2", widget: "string" }
+              - { label: "Reservation URL (Toast Tab)", name: "reservation_url", widget: "string" }
+              - { label: "SMS Keyword", name: "sms_keyword", widget: "string" }
+              - { label: "SMS Number", name: "sms_number", widget: "string" }
+
+          # Hours
+          - label: "Hours of Operation"
+            name: "hours"
+            widget: "list"
+            fields:
+              - { label: "Label (e.g. Monday - Friday)", name: "label", widget: "string" }
+              - { label: "Hours (e.g. 11am - Close)", name: "time", widget: "string" }
+              - { label: "Note (optional, e.g. $4 select items)", name: "note", widget: "string", required: false }
+
+          # Weekly Specials
+          - label: "Weekly Specials"
+            name: "specials"
+            widget: "list"
+            fields:
+              - { label: "Day", name: "day", widget: "string", hint: "e.g. Monday, Tuesday, Sat & Sun" }
+              - { label: "Special Name", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+
+          # Menu — Snacks
+          - label: "Menu: Snacks & Sides"
+            name: "menu.snacks"
+            widget: "list"
+            fields:
+              - { label: "Dish Name", name: "name", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+
+          # Menu — Flatbreads
+          - label: "Menu: Flatbreads"
+            name: "menu.flatbreads"
+            widget: "list"
+            fields:
+              - { label: "Dish Name", name: "name", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+
+          # Menu — Sandwiches & Burgers
+          - label: "Menu: Sandwiches & Burgers"
+            name: "menu.sandwiches"
+            widget: "list"
+            fields:
+              - { label: "Dish Name", name: "name", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+
+          # Menu — Tacos & International
+          - label: "Menu: Tacos & International"
+            name: "menu.tacos"
+            widget: "list"
+            fields:
+              - { label: "Dish Name", name: "name", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+
+          # Menu — Seafood & Proteins
+          - label: "Menu: Seafood & Proteins"
+            name: "menu.proteins"
+            widget: "list"
+            fields:
+              - { label: "Dish Name", name: "name", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+
+          # Menu — Desserts
+          - label: "Menu: Desserts"
+            name: "menu.desserts"
+            widget: "list"
+            fields:
+              - { label: "Dish Name", name: "name", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+
+          # Menu — Bloody Marys
+          - label: "Menu: Bloody Marys"
+            name: "menu.bloody_marys"
+            widget: "list"
+            fields:
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+
+          # Menu — Brunch Entrees
+          - label: "Menu: Brunch Entrees"
+            name: "menu.brunch"
+            widget: "list"
+            fields:
+              - { label: "Dish Name", name: "name", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
