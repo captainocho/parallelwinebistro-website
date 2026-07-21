@@ -5,6 +5,52 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Parallel Wine &amp; Whiskey Bar | Ashburn, VA</title>
   <meta name="description" content="Voted Best Wine Bar in Northern Virginia 5 years running. 80+ wines by the glass, 300+ bourbons &amp; whiskies, craft cocktails, and an elevated food menu in Broadlands, Ashburn VA.">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23131313'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='36' font-style='italic' fill='%23c9a84c' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:title" content="Parallel Wine &amp; Whiskey Bar | Ashburn, VA">
+  <meta property="og:description" content="Voted Best Wine Bar in Northern Virginia 5 years running. 80+ wines by the glass, 300+ bourbons &amp; whiskies, and an elevated food menu in Broadlands, Ashburn.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://parallelwinebistro.com/">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=1200&q=80&auto=format&fit=crop">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Local business structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BarOrPub",
+    "name": "Parallel Wine & Whiskey Bar",
+    "description": "Voted Best Wine Bar in Northern Virginia 5 years running by Northern Virginia Magazine. 80+ wines by the glass, 100+ craft beers, 300+ bourbons and whiskies.",
+    "url": "https://parallelwinebistro.com/",
+    "telephone": "+1-703-858-0077",
+    "email": "jason@parallelwinebistro.com",
+    "servesCuisine": "American",
+    "priceRange": "$$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "43145 Broadlands Center Plaza",
+      "addressLocality": "Ashburn",
+      "addressRegion": "VA",
+      "postalCode": "20148",
+      "addressCountry": "US"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "11:00", "closes": "23:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday","Sunday"], "opens": "10:00", "closes": "23:00" }
+    ],
+    "acceptsReservations": "https://www.toasttab.com/parallel-wine-whiskey-bar",
+    "sameAs": [
+      "https://www.instagram.com/parallelwinewhiskey",
+      "https://www.facebook.com/parallelwine1",
+      "https://www.yelp.com/biz/parallel-wine-bistro-ashburn"
+    ],
+    "award": "Best Wine Bar — Northern Virginia Magazine, 5 consecutive years"
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -562,6 +608,97 @@
     .footer-bottom a:hover { text-decoration: underline; }
 
     /* =========================================================
+       STICKY RESERVE CTA
+    ========================================================= */
+    #sticky-cta {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      z-index: 997;
+      background: rgba(19,19,19,0.97);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(201,168,76,0.2);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      transform: translateY(100%);
+      transition: transform 0.4s cubic-bezier(.22,1,.36,1);
+    }
+    #sticky-cta.visible { transform: translateY(0); }
+    .sticky-cta-text { font-size: 0.82rem; color: var(--cream-dim); line-height: 1.4; }
+    .sticky-cta-text strong { color: var(--cream); font-weight: 500; }
+    .sticky-cta-actions { display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
+    .sticky-cta-btn {
+      display: inline-block;
+      background: var(--gold);
+      color: #111;
+      padding: 11px 24px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+      white-space: nowrap;
+    }
+    .sticky-cta-btn:hover { background: var(--gold-lt); transform: translateY(-1px); }
+    .sticky-cta-dismiss {
+      background: none;
+      border: none;
+      color: var(--cream-muted);
+      font-size: 1.2rem;
+      cursor: pointer;
+      padding: 4px;
+      line-height: 1;
+      flex-shrink: 0;
+      transition: color 0.2s;
+    }
+    .sticky-cta-dismiss:hover { color: var(--cream); }
+
+    /* =========================================================
+       MAP EMBED
+    ========================================================= */
+    .map-wrap {
+      max-width: 1180px;
+      margin: 52px auto 0;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+      line-height: 0;
+    }
+    .map-wrap iframe {
+      width: 100%;
+      height: 380px;
+      border: 0;
+      filter: grayscale(0.85) invert(0.92) contrast(0.9) hue-rotate(180deg);
+    }
+
+    /* =========================================================
+       PRINT (menu-friendly)
+    ========================================================= */
+    @media print {
+      #nav, .mobile-menu, #sticky-cta, #hero, #announcement-bar,
+      #welcome, #hours, #events, #giftcards, #contact, footer,
+      .menu-tabs, .hero-scroll-hint, .map-wrap { display: none !important; }
+      body { background: #fff; color: #111; }
+      section { padding: 0; }
+      #menu { background: #fff; }
+      #menu .eyebrow { color: #8a6d1f; }
+      #menu .section-title, .menu-item-name { color: #111; }
+      .menu-panel { display: block !important; }
+      .menu-item { background: #fff; padding: 8px 0; break-inside: avoid; }
+      .menu-item-desc, .menu-note { color: #444; }
+      .menu-section-title { color: #8a6d1f; border-bottom-color: #ccc; }
+      .menu-grid { grid-template-columns: 1fr 1fr; gap: 4px 24px; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+
+    /* =========================================================
        RESPONSIVE
     ========================================================= */
     @media (max-width: 1000px) {
@@ -592,6 +729,17 @@
 
   <!-- ANNOUNCEMENT BANNER (populated by JS) -->
   <div id="announcement-bar"></div>
+
+  <!-- STICKY RESERVE CTA -->
+  <div id="sticky-cta" role="complementary" aria-label="Reserve a table">
+    <div class="sticky-cta-text">
+      <strong>Hungry yet?</strong> Grab a table before the weekend fills up.
+    </div>
+    <div class="sticky-cta-actions">
+      <a id="sticky-reserve-btn" href="#" target="_blank" rel="noopener" class="sticky-cta-btn">Reserve a Table</a>
+      <button class="sticky-cta-dismiss" id="stickyDismiss" aria-label="Dismiss">&times;</button>
+    </div>
+  </div>
 
   <!-- MOBILE MENU -->
   <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation">
@@ -852,6 +1000,15 @@
       <div class="sms-banner reveal reveal-d2">
         <p id="sms-banner-text"></p>
       </div>
+
+      <div class="map-wrap reveal reveal-d3">
+        <iframe
+          src="https://www.google.com/maps?q=43145+Broadlands+Center+Plaza,+Ashburn,+VA+20148&output=embed"
+          title="Map to Parallel Wine &amp; Whiskey Bar"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen></iframe>
+      </div>
     </div>
   </section>
 
@@ -863,11 +1020,14 @@
           <div class="footer-brand-name">Parallel <em>Wine &amp; Whiskey Bar</em></div>
           <p class="footer-tagline">Ashburn, Virginia &middot; Best Wine Bar 5 Years Running</p>
           <div class="social-row">
-            <a href="#" class="social-btn" aria-label="Instagram">
+            <a href="https://www.instagram.com/parallelwinewhiskey" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
             </a>
-            <a href="#" class="social-btn" aria-label="Facebook">
+            <a href="https://www.facebook.com/parallelwine1" target="_blank" rel="noopener" class="social-btn" aria-label="Facebook">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="https://www.yelp.com/biz/parallel-wine-bistro-ashburn" target="_blank" rel="noopener" class="social-btn" aria-label="Yelp">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 6.8 7.6.3-6 4.5 2.1 7.4L12 16.6 5.9 21l2.1-7.4-6-4.5 7.6-.3z"/></svg>
             </a>
           </div>
         </div>
@@ -929,7 +1089,7 @@
 
         // Reservation URLs
         var reserveUrl = (d.contact && d.contact.reservation_url) || '#';
-        ['hero-reserve-btn', 'nav-reserve-link', 'mobile-reserve-link', 'contact-reserve-link', 'gc-btn'].forEach(function(id) {
+        ['hero-reserve-btn', 'nav-reserve-link', 'mobile-reserve-link', 'contact-reserve-link', 'gc-btn', 'sticky-reserve-btn'].forEach(function(id) {
           var el = document.getElementById(id);
           if (el) el.href = reserveUrl;
         });
@@ -1019,6 +1179,32 @@
       }, { threshold: 0.1, rootMargin: '0px 0px -48px 0px' });
       document.querySelectorAll('.reveal').forEach(function(el) {
         if (!el.classList.contains('visible')) io.observe(el);
+      });
+    })();
+
+    /* =========================================================
+       STICKY RESERVE CTA
+    ========================================================= */
+    (function() {
+      var bar = document.getElementById('sticky-cta');
+      var dismiss = document.getElementById('stickyDismiss');
+      var dismissed = false;
+      var heroHeight = 0;
+
+      function updateHeroHeight() {
+        heroHeight = document.getElementById('hero').offsetHeight;
+      }
+      updateHeroHeight();
+      window.addEventListener('resize', updateHeroHeight, { passive: true });
+
+      window.addEventListener('scroll', function() {
+        if (dismissed) return;
+        bar.classList.toggle('visible', window.scrollY > heroHeight * 0.6);
+      }, { passive: true });
+
+      dismiss.addEventListener('click', function() {
+        dismissed = true;
+        bar.classList.remove('visible');
       });
     })();
 
